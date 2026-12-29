@@ -26,3 +26,11 @@ Source: [Pinterest and Intel Take Open-Source Profiling to Internet Scale](https
 ## commercial debuggers
 
 - [TotalView](https://www.perforce.com/products/totalview) - Perforce's commercial debugger for HPC. It debugs C, C++, Fortran and Python, including Python mixed with C and C++ in one session; multithreaded and multiprocess programs, MPI and OpenMP, from a desktop to many nodes; NVIDIA GPUs running CUDA or OpenACC and AMD GPUs running HIP; and memory - leaks and buffer overruns. Its parallel Python debugging shows and controls several Python processes of a distributed application at once. Compare with the free gdb and cuda-gdb the book already covers, and with Linaro DDT, its main commercial counterpart.
+
+## gdb front-ends to research
+
+Added 2026-12-09 (user: "AoD: add to todo to research https://github.com/cyrus-and/gdb-dashboard", "and https://github.com/pwndbg/pwndbg", "and https://github.com/hugsy/gef"). Research whether either belongs next to the gdb sections of [compiled-programs/README.md](compiled-programs/README.md) ("Segmentation fault, core files and gdb", "Run the program under gdb").
+
+- [gdb-dashboard](https://github.com/cyrus-and/gdb-dashboard) - a single `.gdbinit` file, written with gdb's Python API, that shows a modular dashboard of the program's state every time the program stops, so fewer gdb commands are needed to inspect it. Install by dropping the file into `~`; `pip install pygments` adds syntax highlighting. It redefines no gdb command; everything goes through `dashboard`.
+- [pwndbg](https://github.com/pwndbg/pwndbg) - a Python plug-in for gdb, and a REPL for LLDB, aimed at low-level developers, hardware hackers, reverse engineers and exploit developers, with commands vanilla gdb lacks, such as a hexdump (the rest on its [Features page](https://pwndbg.re/stable/features/)). Its README compares it with earlier projects of the same kind: gdbinit, PEDA, GEF and bata24/GEF.
+- [GEF](https://github.com/hugsy/gef) - a single gdb script, written with gdb's Python API, that adds commands for x86/64, ARM, MIPS, PowerPC and SPARC, for exploit developers and reverse engineers; its README says application developers gain too, as it brings out the relevant runtime information without the usual gdb commands. Needs gdb 10.0+ built with Python 3.10+; installed by sourcing one file from `~/.gdbinit`.
