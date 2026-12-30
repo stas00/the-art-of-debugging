@@ -317,19 +317,19 @@ Here is a snippet from the PyTorch cheatsheet:
 # create a tensor
 # torch.tensor - ***always copies data!***
 # torch.tensor(x) is equivalent to x.clone().detach() if x is a tensor
-torch.tensor(4)                     # scalar 4,        0 dims, size []
-torch.tensor([4., 5.])              # vector [4., 5.], 1 dims, size [2]
-torch.tensor(4, requires_grad=True) # w/ gradient tracking (default False)
-torch.tensor(4, dtype=torch.int16)  # cast to data type
-torch.tensor(4, device="cuda:0")    # put on a desired device
+torch.tensor(4)                      # scalar 4,        0 dims, size []
+torch.tensor([4., 5.])               # vector [4., 5.], 1 dims, size [2]
+torch.tensor(4., requires_grad=True) # w/ gradient tracking (default False)
+torch.tensor(4, dtype=torch.int16)   # cast to data type
+torch.tensor(4, device="cuda:0")     # put on a desired device
 
 [...]
 
 # create a 1D tensor of size ⌈(end−start)/step⌉ with values from the interval
 # [start, end) taken with common difference step beginning from start.
 # defaults: start=0, step=1
-torch.arange(5)           # tensor([ 0.,  1.,  2.,  3.,  4.])
-torch.arange(1, 4)        # tensor([ 1.,  2.,  3.])
+torch.arange(5)           # tensor([0, 1, 2, 3, 4])
+torch.arange(1, 4)        # tensor([1, 2, 3])
 torch.arange(1, 2.5, 0.5) # tensor([ 1.0000,  1.5000,  2.0000])
 
 
